@@ -10,8 +10,10 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white">
       <HeroSection />
-      <WhyCluvionSection />
-      <ServicesComponent/>
+      <div className="bg-background w-full">
+        <WhyCluvionSection />
+      </div>
+      <ServicesComponent />
       <PortfolioSection />
       <PricingSection />
       {/* <CtaBanner /> */}

@@ -161,8 +161,8 @@ const GlassSurface = ({
 
   const supportsSVGFilters = () => {
     const isWebkit =
-      /Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
-    const isFirefox = /Firefox/.test(navigator.userAgent);
+      /Safari/.test() && !/Chrome/.test();
+    const isFirefox = /Firefox/.test();
 
     if (isWebkit || isFirefox) {
       return false;

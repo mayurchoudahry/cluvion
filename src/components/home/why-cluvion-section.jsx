@@ -44,7 +44,7 @@ export default function WhyCluvionSection() {
   ]
 
   return (
-    <Section className="bg-white why-section">
+    <Section className="bg-background why-section">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
