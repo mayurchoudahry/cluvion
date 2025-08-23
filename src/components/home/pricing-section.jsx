@@ -2,7 +2,7 @@
 import { motion } from "framer-motion"
 import { Check } from "lucide-react"
 import { H2, Paragraph } from '@/components/ui/typography'
-import { PrimaryButton } from '@/components/ui/button'
+import { Button } from '@/components/ui/button'
 import { Section } from '@/components/ui/section'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 
@@ -82,11 +82,11 @@ export default function PricingSection() {
                     </li>
                   ))}
                 </ul>
-                <PrimaryButton 
+                <Button 
                   className={`w-full mt-6 ${plan.popular ? '' : 'bg-gray-900 hover:bg-gray-800'}`}
                 >
                   Pick Plan
-                </PrimaryButton>
+                </Button>
               </CardContent>
             </Card>
           </motion.div>

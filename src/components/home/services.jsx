@@ -1,6 +1,7 @@
 "use client"
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { H2 } from '@/components/ui/typography';
 
 const ServicesComponent = () => {
   const [hoveredIndex, setHoveredIndex] = useState(null);
@@ -41,15 +42,15 @@ const ServicesComponent = () => {
       <div className="w-full max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-16">
-          <span className="text-gray-400 text-sm font-light">/Services</span>
+          <H2>Services</H2>
           <span className="text-gray-600 text-sm">(04)</span>
         </div>
 
         {/* Services List */}
         <div className="space-y-8 mb-16">
           {services.map((service, index) => (
-            <motion.div 
-              key={service.id} 
+            <motion.div
+              key={service.id}
               className="relative overflow-hidden cursor-pointer"
               onMouseEnter={() => setHoveredIndex(index)}
               onMouseLeave={() => setHoveredIndex(null)}
@@ -78,7 +79,7 @@ const ServicesComponent = () => {
               <div className="relative z-10 flex items-center justify-between py-4">
                 <div className="flex items-center gap-6">
                   {/* Service Image - Hidden by default, shown on hover */}
-                  <motion.div 
+                  <motion.div
                     className="w-16 h-16 rounded-lg overflow-hidden"
                     animate={{
                       opacity: hoveredIndex === index ? 1 : 0,
@@ -90,15 +91,15 @@ const ServicesComponent = () => {
                       ease: [0.25, 0.1, 0.25, 1]
                     }}
                   >
-                    <img 
-                      src={service.iconImage} 
+                    <img
+                      src={service.iconImage}
                       alt={service.title}
                       className="w-full h-full object-cover"
                     />
                   </motion.div>
-                  
+
                   {/* Service Title */}
-                  <motion.h2 
+                  <motion.h2
                     className="text-4xl md:text-5xl lg:text-6xl font-light tracking-tight"
                     animate={{
                       x: hoveredIndex === index ? 80 : 0,
@@ -111,9 +112,9 @@ const ServicesComponent = () => {
                     {service.title}
                   </motion.h2>
                 </div>
-                
+
                 {/* Plus sign by default, Number on hover */}
-                <motion.div 
+                <motion.div
                   className="text-right relative"
                   animate={{
                     x: hoveredIndex === index ? -20 : 0,
@@ -124,7 +125,7 @@ const ServicesComponent = () => {
                   }}
                 >
                   {/* Plus sign - shown by default */}
-                  <motion.span 
+                  <motion.span
                     className="text-4xl text-gray-600 absolute"
                     animate={{
                       opacity: hoveredIndex === index ? 0 : 1,
@@ -138,9 +139,9 @@ const ServicesComponent = () => {
                   >
                     +
                   </motion.span>
-                  
+
                   {/* Number - shown on hover */}
-                  <motion.span 
+                  <motion.span
                     className="text-6xl font-light text-gray-600"
                     animate={{
                       opacity: hoveredIndex === index ? 1 : 0,

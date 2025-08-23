@@ -1,146 +1,89 @@
-"use client"
-import { useState, useEffect } from "react"
-import { motion } from "framer-motion"
-import { Menu, X } from "lucide-react"
-import { Button } from "@/components/ui/button"
+'use client'
+import Link from 'next/link'
+import { Menu, X } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import React from 'react'
+import { cn } from '@/lib/utils'
+import { H3 } from '@/components/ui/typography'
+import GlassSurface from '@/components/ui/glass-surface'
 
-function Header() {
-    const [isScrolled, setIsScrolled] = useState(false)
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+const menuItems = [
+    { name: 'Case Studies', href: '#link' },
+    { name: 'Services', href: '#link' },
+    { name: 'About', href: '#link' },
+]
 
-    useEffect(() => {
+export const Header = () => {
+    const [menuState, setMenuState] = React.useState(false)
+    const [isScrolled, setIsScrolled] = React.useState(false)
+
+    React.useEffect(() => {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 50)
         }
-        window.addEventListener("scroll", handleScroll)
-        return () => window.removeEventListener("scroll", handleScroll)
+        window.addEventListener('scroll', handleScroll)
+        return () => window.removeEventListener('scroll', handleScroll)
     }, [])
-
-    const navItems = [
-        { name: "Services", href: "#services" },
-        { name: "Portfolio", href: "#portfolio" },
-        { name: "Pricing", href: "#pricing" },
-        { name: "About", href: "#about" }
-    ]
-
     return (
-        <motion.header
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-                isScrolled 
-                    ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200/50" 
-                    : "bg-transparent"
-            }`}
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.6 }}
-        >
-            <div className="container mx-auto px-6">
-                <div className="flex items-center justify-between h-16 md:h-20">
-                    {/* Logo */}
-                    <motion.div
-                        className="flex items-center"
-                        whileHover={{ scale: 1.05 }}
-                        transition={{ duration: 0.2 }}
-                    >
-                        <h1 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                            Cluvion
-                        </h1>
-                    </motion.div>
-
-                    {/* Desktop Navigation */}
-                    <nav className="hidden md:flex items-center space-x-8">
-                        {navItems.map((item, index) => (
-                            <motion.a
-                                key={item.name}
-                                href={item.href}
-                                className={`text-sm font-medium transition-colors hover:text-blue-600 ${
-                                    isScrolled ? "text-gray-700" : "text-gray-900"
-                                }`}
-                                whileHover={{ y: -2 }}
-                                transition={{ duration: 0.2 }}
-                                initial={{ opacity: 0, y: -20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                style={{ animationDelay: `${index * 0.1}s` }}
-                            >
-                                {item.name}
-                            </motion.a>
-                        ))}
-                    </nav>
-
-                    {/* Desktop CTA Button */}
-                    <div className="hidden md:flex items-center space-x-4">
-                        <Button 
-                            variant="outline" 
-                            className="border-blue-600 text-blue-600 hover:bg-blue-50"
-                        >
-                            Contact
-                        </Button>
-                        <Button className="bg-blue-600 hover:bg-blue-700 text-white">
-                            Get Started
-                        </Button>
-                    </div>
-
-                    {/* Mobile Menu Button */}
-                    <button
-                        className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
-                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                        aria-label="Toggle mobile menu"
-                    >
-                        {isMobileMenuOpen ? (
-                            <X className="h-6 w-6 text-gray-700" />
-                        ) : (
-                            <Menu className="h-6 w-6 text-gray-700" />
-                        )}
-                    </button>
-                </div>
-
-                {/* Mobile Navigation */}
-                <motion.div
-                    className={`md:hidden overflow-hidden ${isMobileMenuOpen ? "max-h-96" : "max-h-0"}`}
-                    initial={false}
-                    animate={{ 
-                        height: isMobileMenuOpen ? "auto" : 0,
-                        opacity: isMobileMenuOpen ? 1 : 0
-                    }}
-                    transition={{ duration: 0.3 }}
+        <header>
+            <nav
+                data-state={menuState && 'active'}
+                className="fixed z-20 w-full px-2">
+                <GlassSurface
+                    width="100%"
+                    height="auto"
+                    borderRadius={50}
+                    saturation={1.5}
+                    borderWidth={0.2}
+                    // height="auto"
+                    displace={4}
+                    distortionScale={-180}
+                    // brightness={60}
+                    opacity={1}
+                    // mixBlendMode="screen"
+                    enableGlassEffect={isScrolled}
+                    className={cn('mx-auto mt-3 max-w-6xl px-6 transition-all duration-300 lg:px-12', isScrolled && 'max-w-3xl lg:px-0 mt-6')}
                 >
-                    <div className="py-4 space-y-4 border-t border-gray-200/50">
-                        {navItems.map((item, index) => (
-                            <motion.a
-                                key={item.name}
-                                href={item.href}
-                                className="block text-gray-700 hover:text-blue-600 font-medium transition-colors"
-                                onClick={() => setIsMobileMenuOpen(false)}
-                                initial={{ opacity: 0, x: -20 }}
-                                animate={{ 
-                                    opacity: isMobileMenuOpen ? 1 : 0, 
-                                    x: isMobileMenuOpen ? 0 : -20 
-                                }}
-                                transition={{ delay: index * 0.1 }}
-                            >
-                                {item.name}
-                            </motion.a>
-                        ))}
-                        <div className="flex flex-col space-y-2 pt-4">
-                            <Button 
-                                variant="outline" 
-                                className="border-blue-600 text-blue-600 hover:bg-blue-50 w-full"
-                                onClick={() => setIsMobileMenuOpen(false)}
-                            >
-                                Contact
-                            </Button>
-                            <Button 
-                                className="bg-blue-600 hover:bg-blue-700 text-white w-full"
-                                onClick={() => setIsMobileMenuOpen(false)}
-                            >
-                                Get Started
-                            </Button>
+                    <div className="relative w-full px-5 flex flex-wrap items-center justify-between gap-6 py-3 lg:gap-0 lg:py-3">
+                        <div className="flex w-full justify-between lg:w-auto">
+                            <Link
+                                href="/"
+                                aria-label="home"
+                                className="flex items-center space-x-2">
+                                <H3>Cluvion</H3>
+                            </Link>
+
+                            <button
+                                onClick={() => setMenuState(!menuState)}
+                                aria-label={menuState == true ? 'Close Menu' : 'Open Menu'}
+                                className="relative z-20 -m-2.5 -mr-4 block cursor-pointer p-2.5 lg:hidden">
+                                <Menu className="in-data-[state=active]:rotate-180 in-data-[state=active]:scale-0 in-data-[state=active]:opacity-0 m-auto size-6 duration-200" />
+                                <X className="in-data-[state=active]:rotate-0 in-data-[state=active]:scale-100 in-data-[state=active]:opacity-100 absolute inset-0 m-auto size-6 -rotate-180 scale-0 opacity-0 duration-200" />
+                            </button>
                         </div>
+
+                        <div className="absolute inset-0 m-auto hidden size-fit lg:block">
+                            <ul className="flex gap-8 text-sm">
+                                {menuItems.map((item, index) => (
+                                    <li key={index}>
+                                        <Link
+                                            href={item.href}
+                                            className="text-foreground hover:text-accent-foreground block duration-150">
+                                            <span>{item.name}</span>
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        <Button
+                            variant="white"
+                            text="Book a Call"
+                        />
                     </div>
-                </motion.div>
-            </div>
-        </motion.header>
+                </GlassSurface>
+
+            </nav>
+        </header>
     )
 }
-
-export default Header

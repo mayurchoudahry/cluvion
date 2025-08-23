@@ -5,7 +5,7 @@ import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { ArrowRight } from "lucide-react"
 import { H1, Paragraph } from "@/components/ui/typography"
-import { PrimaryButton, SecondaryButton } from "@/components/ui/button"
+import { Button } from "@/components/ui/button"
 import { Section } from "@/components/ui/section"
 import LightRays from "@/components/ui/lightrays"
 
@@ -50,9 +50,9 @@ export default function HeroSection() {
   return (
     <div
       ref={heroRef}
-    className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
       {/* <div className="absolute inset-0 bg-gradient-to-r from-blue-600/10 to-purple-600/10"></div> */}
-      <div className=" absolute inset-0 w-full h-screen">
+      <div className=" absolute inset-0 w-full h-screen opacity-80">
         <LightRays
           raysOrigin="top-center"
           raysColor="#ffff"
@@ -64,10 +64,44 @@ export default function HeroSection() {
           mouseInfluence={0}
           noiseAmount={0.2}
           distortion={0.2}
+          fadeDistance={0.8}
           className="custom-rays"
+        // pulsating={true}
         />
 
       </div>
+      {/* <div className=" absolute inset-0 w-full h-screen">
+        <LightRays
+          raysOrigin="bottom-left"
+          raysColor="#155dfc"
+          raysSpeed={0.5}
+          lightSpread={12}
+          rayLength={3}
+          fadeDistance={0.5}
+          // saturation={2}
+          followMouse={false}
+          mouseInfluence={0}
+          noiseAmount={0.2}
+          distortion={0.2}
+          className="custom-rays"
+        />
+      </div>
+      <div className=" absolute inset-0 w-full h-screen">
+        <LightRays
+          raysOrigin="bottom-right"
+          raysColor="#155dfc"
+          raysSpeed={0.5}
+          lightSpread={12}
+          rayLength={3}
+          fadeDistance={0.5}
+          // saturation={2}
+          followMouse={false}
+          mouseInfluence={0}
+          noiseAmount={0.2}
+          distortion={0.2}
+          className="custom-rays"
+        />
+      </div> */}
       <motion.div
         className="max-w-7xl mx-auto px-4 md:px-8 text-center relative z-10"
         variants={containerVariants}
@@ -76,11 +110,7 @@ export default function HeroSection() {
       >
         <motion.div variants={itemVariants}>
           <H1 className="mb-6">
-            Affordable Creative
-            <br />
-            <span className="bg-white bg-clip-text text-transparent">
-              Digital Solutions
-            </span>
+            Your Website. Your Content. Your Growth — All in One Place.
           </H1>
         </motion.div>
 
@@ -94,13 +124,8 @@ export default function HeroSection() {
           className="flex flex-col sm:flex-row gap-4 justify-center"
           variants={itemVariants}
         >
-          <PrimaryButton>
-            Get Started
-            <ArrowRight className="ml-2 h-5 w-5" />
-          </PrimaryButton>
-          <SecondaryButton className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50">
-            See Packages
-          </SecondaryButton>
+          <Button variant="white" text="Get Started" />
+          <Button variant="glass" text="See Packages" />
         </motion.div>
       </motion.div>
     </div>

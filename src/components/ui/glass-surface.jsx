@@ -22,7 +22,7 @@ const GlassSurface = ({
   children,
   width = 200,
   height = 80,
-  borderRadius = 20,
+  borderRadius = 50,
   borderWidth = 0.07,
   brightness = 50,
   opacity = 0.93,
@@ -39,6 +39,7 @@ const GlassSurface = ({
   mixBlendMode = "difference",
   className = "",
   style = {},
+  enableGlassEffect = true,
 }) => {
   const uniqueId = useId().replace(/:/g, '-');
   const filterId = `glass-filter-${uniqueId}`;
@@ -263,7 +264,7 @@ const GlassSurface = ({
   };
 
   const glassSurfaceClasses =
-    "relative flex items-center justify-center overflow-hidden transition-opacity duration-[260ms] ease-out";
+    "relative flex items-center justify-center overflow-hidden transition-all duration-500 ease-out";
 
   const focusVisibleClasses = isDarkMode
     ? "focus-visible:outline-2 focus-visible:outline-[#0A84FF] focus-visible:outline-offset-2"
@@ -273,7 +274,7 @@ const GlassSurface = ({
     <div
       ref={containerRef}
       className={`${glassSurfaceClasses} ${focusVisibleClasses} ${className}`}
-      style={getContainerStyles()}
+      style={enableGlassEffect ? getContainerStyles() : style}
     >
       <svg
         className="w-full h-full pointer-events-none absolute inset-0 opacity-0 -z-10"
@@ -360,7 +361,7 @@ const GlassSurface = ({
         </defs>
       </svg>
 
-      <div className="w-full h-full flex items-center justify-center p-2 rounded-[inherit] relative z-10">
+      <div className="w-full h-full flex items-center justify-center p-1 rounded-[inherit] relative z-10">
         {children}
       </div>
     </div>

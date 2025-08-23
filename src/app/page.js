@@ -14,7 +14,7 @@ export default function Home() {
       <ServicesComponent/>
       <PortfolioSection />
       <PricingSection />
-      <CtaBanner />
+      {/* <CtaBanner /> */}
     </div>
   )
 }
