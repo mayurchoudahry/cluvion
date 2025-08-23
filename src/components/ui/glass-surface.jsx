@@ -53,7 +53,12 @@ const GlassSurface = ({
   const blueChannelRef = useRef(null);
   const gaussianBlurRef = useRef(null);
 
+  const [isMounted, setIsMounted] = useState(false);
   const isDarkMode = useDarkMode();
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const generateDisplacementMap = () => {
     const rect = containerRef.current?.getBoundingClientRect();
@@ -160,9 +165,13 @@ const GlassSurface = ({
   }, [width, height]);
 
   const supportsSVGFilters = () => {
+    if (!isMounted) {
+      return false;
+    }
+
     const isWebkit =
-      /Safari/.test() && !/Chrome/.test();
-    const isFirefox = /Firefox/.test();
+      /Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
+    const isFirefox = /Firefox/.test(navigator.userAgent);
 
     if (isWebkit || isFirefox) {
       return false;
@@ -174,7 +183,7 @@ const GlassSurface = ({
   };
 
   const supportsBackdropFilter = () => {
-    if (typeof window === "undefined") return false;
+    if (!isMounted) return false;
     return CSS.supports("backdrop-filter", "blur(10px)");
   };
 

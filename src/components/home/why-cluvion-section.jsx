@@ -12,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger)
 export default function WhyCluvionSection() {
   useEffect(() => {
     // Why Cluvion fade-in animation
-    gsap.fromTo(".why-item", 
+    gsap.fromTo(".why-item",
       { opacity: 0, y: 50 },
       {
         opacity: 1,

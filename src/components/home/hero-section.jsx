@@ -181,7 +181,7 @@ export default function HeroSection() {
               visible: {
                 transition: {
                   staggerChildren: 0.05,
-                  delayChildren: 0.75,
+                  delayChildren: 1.8,
                 },
               },
             },
