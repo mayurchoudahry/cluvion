@@ -1,71 +1,30 @@
-"use client"
-import { useEffect } from "react"
-import { motion } from "framer-motion"
-import { gsap } from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { Check } from "lucide-react"
-import { H2, H3, Paragraph } from '@/components/ui/typography'
-import { Section } from '@/components/ui/section'
-
-gsap.registerPlugin(ScrollTrigger)
+import { Button } from "@/components/ui/button";
+import { H1, H2 } from '@/components/ui/typography';
 
 export default function WhyCluvionSection() {
-  useEffect(() => {
-    // Why Cluvion fade-in animation
-    gsap.fromTo(".why-item", 
-      { opacity: 0, y: 50 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        stagger: 0.2,
-        scrollTrigger: {
-          trigger: ".why-section",
-          start: "top 80%",
-          end: "bottom 20%"
-        }
-      }
-    )
-  }, [])
-
-  const whyItems = [
-    {
-      title: "Affordable + Professional",
-      description: "Get premium quality work without breaking the bank. Professional results at startup-friendly prices."
-    },
-    {
-      title: "One-stop Shop (Web + Content)",
-      description: "No need to juggle multiple agencies. We handle everything from websites to social media content."
-    },
-    {
-      title: "Fast, Clean, Creative Execution",
-      description: "Quick turnaround times with clean, modern designs that make your brand stand out."
-    }
-  ]
-
   return (
-    <Section className="bg-white why-section">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-        className="text-center mb-16"
+    <section className="min-h-screen relative flex items-center justify-center px-6 text-center" style={{ backgroundColor: 'var(--background)' }}>
+      
+      {/* Background oversized text */}
+      <H1 
+        className="absolute text-[10rem] md:text-[14rem] lg:text-[18rem] font-extrabold tracking-tight 
+                   opacity-[0.05] leading-none pointer-events-none select-none"
+        style={{ top: "50%", left: "50%", transform: "translate(-50%, -50%)" }}
       >
-        <H2 className="text-gray-900 mb-4">Why Choose Cluvion?</H2>
-      </motion.div>
+        CLUVION
+      </H1>
 
-      <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-        {whyItems.map((item, index) => (
-          <div key={index} className="why-item text-center">
-            <div className="mx-auto mb-4 p-3 bg-green-500 rounded-full w-fit">
-              <Check className="h-6 w-6 text-white" />
-            </div>
-            <H3 className="text-gray-900 mb-3">{item.title}</H3>
-            <Paragraph className="text-gray-600">{item.description}</Paragraph>
-          </div>
-        ))}
+      {/* Foreground content */}
+      <div className="relative z-10 max-w-5xl">
+        <H2 className="mb-8">
+          We're Cluvion. We develop{" "}
+          <span style={{ color: 'var(--primary)' }}>custom AI</span>
+          <br />
+          solutions for innovative companies.
+        </H2>
+
+        <Button variant="white" text="Get in touch" />
       </div>
-    </Section>
-  )
+    </section>
+  );
 }
