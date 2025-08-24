@@ -6,10 +6,10 @@ import { SectionHeadingDark } from "./ui/section-heading";
 const ReelShow = () => {
     // Your 7 Cloudinary videos (forced mp4)
     const videos = [
-        "https://res.cloudinary.com/drk8b86b2/video/upload/f_mp4/IMG_6529_hencwi.mp4",
-        "https://res.cloudinary.com/drk8b86b2/video/upload/f_mp4/IMG_9967_icara6.mp4",
         "https://res.cloudinary.com/drk8b86b2/video/upload/f_mp4/IMG_6222_wzord7.mp4",
         "https://res.cloudinary.com/drk8b86b2/video/upload/f_mp4/IMG_6203_tl6xde.mp4",
+        "https://res.cloudinary.com/drk8b86b2/video/upload/f_mp4/IMG_6529_hencwi.mp4",
+        "https://res.cloudinary.com/drk8b86b2/video/upload/f_mp4/IMG_9967_icara6.mp4",
         "https://res.cloudinary.com/drk8b86b2/video/upload/f_mp4/IMG_2790_brvmn6.mp4",
         "https://res.cloudinary.com/drk8b86b2/video/upload/f_mp4/IMG_2845_qtbnle.mp4",
         "https://res.cloudinary.com/drk8b86b2/video/upload/f_mp4/IMG_8874_e9nnkl.mp4"
@@ -20,18 +20,17 @@ const ReelShow = () => {
 
     return (
         <Section className="bg-background">
-
             <div className="w-full  bg-black flex-col items-center justify-center overflow-hidden">
-            <SectionHeadingDark
+                <SectionHeadingDark
                     subtitle="(Reel Show)"
                     title="Our Reels"
                     alignment="center"
                     fadeEffect={true}
                     fadeDirection="bottom"
-                    className="relative z-20"
+                    className="relative z-20 "
                 />
                 <div className="relative w-full h-[28rem] overflow-hidden">
-                    
+
                     {/* Top Curve */}
                     <div
                         className="absolute bg-black z-10"
@@ -62,7 +61,7 @@ const ReelShow = () => {
                         className="flex items-center h-full absolute left-0 top-0"
                         drag="x"
                         dragConstraints={{
-                            left: -(videos.length * cardWidth - window.innerWidth + 100),
+                            left: -(videos.length * cardWidth - (typeof window !== "undefined" ? window.innerWidth : 1200) + 100),
                             right: 0,
                         }}
                     >

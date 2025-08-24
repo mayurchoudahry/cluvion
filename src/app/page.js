@@ -15,7 +15,7 @@ export default function Home() {
       <HeroSection />
       {/* <WhyCluvionSection /> */}
       <ServicesComponent />
-      <ServicesComponent1 />
+      {/* <ServicesComponent1 /> */}
       <ReelShow />
       <PortfolioSection />
       <PricingSection />
