@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils"
 export function Section({ children, className, ...props }) {
   return (
     <section 
-      className={cn("py-16 md:py-24 max-w-7xl mx-auto px-4 md:px-8 space-y-6 md:space-y-8", className)}
+      className={cn("py-16 md:py-24 w-full space-y-6 md:space-y-8", className)}
       {...props}
     >
       {children}

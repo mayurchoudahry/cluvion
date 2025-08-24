@@ -7,6 +7,7 @@ import Footer from "@/components/footer"
 import ServicesComponent from "@/components/home/services"
 import ServicesComponent1 from "@/components/home/services1"
 import LogoCloud from "@/components/home/logo-cloud"
+import ReelShow from "@/components/reelshow"
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
       <WhyCluvionSection />
       <ServicesComponent />
       {/* <ServicesComponent1 /> */}
+      <ReelShow />
       <PortfolioSection />
       <PricingSection />
       {/* <CtaBanner /> */}
