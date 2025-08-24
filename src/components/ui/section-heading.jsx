@@ -27,7 +27,7 @@ export function SectionHeading({
   return (
     <div 
       className={cn(
-        "mb-[-55px]",
+        "space-y-6 mb-[-55px]",
         alignmentClasses[alignment],
         className
       )} 
@@ -71,16 +71,16 @@ export function SectionHeadingDark({
   }
 
   const fadeClasses = {
-    bottom: "bg-gradient-to-b from-white/70 via-white/10 to-transparent bg-clip-text text-transparent",
-    top: "bg-gradient-to-t from-white/70 via-white/10 to-transparent bg-clip-text text-transparent",
-    left: "bg-gradient-to-l from-white/70 via-white/10 to-transparent bg-clip-text text-transparent",
-    right: "bg-gradient-to-r from-white/70 via-white/10 to-transparent bg-clip-text text-transparent"
+    bottom: "bg-gradient-to-b from-white/80 via-white/20 to-transparent bg-clip-text text-transparent",
+    top: "bg-gradient-to-t from-white/80 via-white/20 to-transparent bg-clip-text text-transparent",
+    left: "bg-gradient-to-l from-white/80 via-white/20 to-transparent bg-clip-text text-transparent",
+    right: "bg-gradient-to-r from-white/80 via-white/20 to-transparent bg-clip-text text-transparent"
   }
 
   return (
     <div 
       className={cn(
-        "mb-[-55px]",
+        "space-y-6 mb-[-55px]",
         alignmentClasses[alignment],
         className
       )} 
@@ -88,7 +88,7 @@ export function SectionHeadingDark({
     >
       {subtitle && (
         <p className={cn(
-          "text-sm md:text-base text-gray-400 font-medium tracking-wide uppercase",
+          "text-sm md:text-base text-gray-200 font-medium tracking-wide uppercase",
           subtitleClassName
         )}>
           {subtitle}
