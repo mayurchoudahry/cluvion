@@ -21,7 +21,7 @@ const ReelShow = () => {
     return (
         <Section className="bg-background">
 
-            <div className="w-full h-screen bg-black flex-col items-center justify-center overflow-hidden">
+            <div className="w-full  bg-black flex-col items-center justify-center overflow-hidden">
             <SectionHeadingDark
                     subtitle="(Reel Show)"
                     title="Our Reels"

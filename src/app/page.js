@@ -13,9 +13,9 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white">
       <HeroSection />
-      <WhyCluvionSection />
+      {/* <WhyCluvionSection /> */}
       <ServicesComponent />
-      {/* <ServicesComponent1 /> */}
+      <ServicesComponent1 />
       <ReelShow />
       <PortfolioSection />
       <PricingSection />

@@ -63,7 +63,7 @@ const ServicesComponent = () => {
       <div className='flex justify-between items-center bg-gray-200 p-20 mx-12 rounded-3xl'>
         <div className="w-full">
           {/* Header */}
-          <div className="flex items-center justify-between mb-6 ml-3 mt-3">
+          <div className="flex items-center justify-between mb-8 mt-3">
             <h1 className="text-gray-600">/Services</h1>
             <span className="text-gray-600 text-sm">(04)</span>
           </div>
