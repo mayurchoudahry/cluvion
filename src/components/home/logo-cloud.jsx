@@ -13,68 +13,67 @@ export default function LogoCloud() {
                         <InfiniteSlider speedOnHover={20} speed={40} gap={112}>
                             <div className="flex">
                                 <img
-                                    className="mx-auto w-fit dark:invert"
+                                    className="mx-auto h-12 w-fit dark:invert"
                                     src="https://res.cloudinary.com/drk8b86b2/image/upload/v1756032971/Logo_1_v7auvy.svg"
-                                    alt="Nvidia Logo"
+                                    alt="Golden Beam Pockets"
                                     height="20"
                                     width="auto" />
                             </div>
 
                             <div className="flex">
                                 <img
-                                    className="mx-auto  w-fit dark:invert"
+                                    className="mx-auto h-14 w-fit dark:invert"
                                     src="https://res.cloudinary.com/drk8b86b2/image/upload/v1756032971/Logo_4_paehxq.png"
-                                    alt="Column Logo"
+                                    alt="Ur Gallery"
                                     height="16"
                                     width="auto" />
                             </div>
                             <div className="flex">
                                 <img
-                                    className="mx-auto  w-fit dark:invert"
+                                    className="mx-auto h-16 w-fit dark:invert"
                                     src="https://res.cloudinary.com/drk8b86b2/image/upload/v1756032973/Logo_2_gtjsaa.svg"
-                                    alt="GitHub Logo"
+                                    alt="Skyville Udaipur"
                                     height="16"
                                     width="auto" />
                             </div>
                             <div className="flex">
                                 <img
-                                    className="mx-auto  w-fit dark:invert"
-                                    src="https://res.cloudinary.com/drk8b86b2/image/upload/v1756034097/4_w79npr.png"
-                                    alt="Nike Logo"
-                                    height="20"
-                                    width="auto" />
-                            </div>
-                            <div className="flex">
-                                <img
-                                    className="mx-auto  w-fit dark:invert"
-                                    src="https://res.cloudinary.com/drk8b86b2/image/upload/v1756032970/Logo_6_lm7rsx.png"
-                                    alt="Lemon Squeezy Logo"
-                                    height="20"
-                                    width="auto" />
-                            </div>
-                            <div className="flex">
-                                <img
-                                    className="mx-auto  w-fit dark:invert"
-                                    src="https://res.cloudinary.com/drk8b86b2/image/upload/v1756032971/Logo_5_v3qqvr.png"
-                                    alt="Laravel Logo"
-                                    height="16"
-                                    width="auto" />
-                            </div>
-                            <div className="flex">
-                                <img
-                                    className="mx-auto  w-fit dark:invert"
-                                    src="https://res.cloudinary.com/drk8b86b2/image/upload/v1756034096/1_k0xxx0.png"
-                                    alt="Lilly Logo"
-                                    height="28"
-                                    width="auto" />
-                            </div>
-
-                            <div className="flex">
-                                <img
-                                    className="mx-auto  w-fit dark:invert"
+                                    className="mx-auto h-16 w-fit dark:invert"
                                     src="https://res.cloudinary.com/drk8b86b2/image/upload/v1756032972/Logo_3_fckuby.svg"
-                                    alt="OpenAI Logo"
+                                    alt="Sophia Public School"
                                     height="24"
+                                    width="auto" />
+                            </div>
+                            <div className="flex">
+                                <img
+                                    className="mx-auto h-14 w-fit dark:invert"
+                                    src="https://res.cloudinary.com/drk8b86b2/image/upload/v1756045594/4_gwlfhw.svg"
+                                    alt="Bartender Brothers"
+                                    height="20"
+                                    width="auto" />
+                            </div>
+                            <div className="flex">
+                                <img
+                                    className="mx-auto h-14 w-fit dark:invert"
+                                    src="https://res.cloudinary.com/drk8b86b2/image/upload/v1756045593/1_wtoafn.svg"
+                                    alt="Martini Bistro"
+                                    height="20"
+                                    width="auto" />
+                            </div>
+                            <div className="flex">
+                                <img
+                                    className="mx-auto h-14 w-fit dark:invert"
+                                    src="https://res.cloudinary.com/drk8b86b2/image/upload/v1756045594/2_nrsn1z.svg"
+                                    alt="Z 27 Coffee Bar"
+                                    height="16"
+                                    width="auto" />
+                            </div>
+                            <div className="flex">
+                                <img
+                                    className="mx-auto h-14 w-fit dark:invert"
+                                    src="https://res.cloudinary.com/drk8b86b2/image/upload/v1756045593/3_wwprvi.svg"
+                                    alt="Kyra"
+                                    height="28"
                                     width="auto" />
                             </div>
                         </InfiniteSlider>
