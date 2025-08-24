@@ -162,7 +162,8 @@
 } */
 
 :root {
-  --background: #020817;
+  --background: black;
+  /* --background: #020817; */
   --foreground: #f8fafc;
   --card: #090f1e;
   --card-foreground: #f8fafc;
