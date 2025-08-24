@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { H2 } from '@/components/ui/typography';
-import { ServicesExample } from '@/components/ui/section-heading-examples'
+import { SectionHeading } from '@/components/ui/section-heading'
 import Section from '../ui/section';
 const ServicesComponent = () => {
   const [hoveredIndex, setHoveredIndex] = useState(null);
@@ -40,7 +40,13 @@ const ServicesComponent = () => {
 
   return (
     <Section>
-      <ServicesExample />
+      <SectionHeading
+        subtitle="(What we offer)"
+        title="Services"
+        alignment="center"
+        fadeEffect={true}
+        fadeDirection="bottom"
+      />
       <div className='flex justify-between items-center bg-black w-full h-full py-14 px-18 rounded-3xl'>
         <div className="w-full">
           {/* Header */}
@@ -75,7 +81,7 @@ const ServicesComponent = () => {
                     }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
                   /> */}
-                  
+
                   {/* Bottom line */}
                   <motion.div
                     className="absolute bottom-0 right-0 h-[1px] bg-gradient-to-l from-transparent via-white to-transparent"

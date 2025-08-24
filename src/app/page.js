@@ -5,6 +5,7 @@ import PricingSection from "@/components/home/pricing-section"
 import CtaBanner from "@/components/cta-banner"
 import Footer from "@/components/footer"
 import ServicesComponent from "@/components/home/services"
+import LogoCloud from "@/components/home/logo-cloud"
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
       <div className="bg-background w-full">
         <WhyCluvionSection />
       </div>
+      <LogoCloud />
       <ServicesComponent />
       <PortfolioSection />
       <PricingSection />
