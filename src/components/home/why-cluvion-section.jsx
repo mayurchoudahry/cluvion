@@ -1,69 +1,53 @@
+"use client"
 import { Button } from "@/components/ui/button";
-import { H2, Paragraph } from '@/components/ui/typography';
-import { Section } from '@/components/ui/section'
-import { Check } from "lucide-react"
-import { motion } from "framer-motion"
-import { useEffect } from "react"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { H1, H2 } from '@/components/ui/typography';
+import { TextEffect } from "@/components/ui/text-effect"
+
+
 
 export default function WhyCluvionSection() {
-    useEffect(() => {
-    // Why Cluvion fade-in animation
-    gsap.fromTo(".why-item", 
-      { opacity: 0, y: 50 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        stagger: 0.2,
-        scrollTrigger: {
-          trigger: ".why-section",
-          start: "top 80%",
-          end: "bottom 20%"
-        }
-      }
-    )
-  }, [])
-
-  const whyItems = [
-    {
-      title: "Affordable + Professional",
-      description: "Get premium quality work without breaking the bank. Professional results at startup-friendly prices."
-    },
-    {
-      title: "One-stop Shop (Web + Content)",
-      description: "No need to juggle multiple agencies. We handle everything from websites to social media content."
-    },
-    {
-      title: "Fast, Clean, Creative Execution",
-      description: "Quick turnaround times with clean, modern designs that make your brand stand out."
-    }
-  ]
-
   return (
-    <Section className="bg-white why-section">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-        className="text-center mb-16"
-      >
-        <H2 className="text-gray-900 mb-4">Why Choose Cluvion?</H2>
-      </motion.div>
+    <section className="min-h-screen relative flex items-center justify-center px-6 text-center overflow-hidden" style={{ backgroundColor: 'var(--background)' }}>
+      
+      {/* Spotlight glow effect */}
+      <div 
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: `radial-gradient(circle at 50% 50%, 
+            rgba(255, 255, 255, 0.1) 0%, 
+            rgba(255, 255, 255, 0.05) 30%, 
+            transparent 70%)`
+        }}
+      />
 
-      <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-        {whyItems.map((item, index) => (
-          <div key={index} className="why-item text-center">
-            <div className="mx-auto mb-4 p-3 bg-green-500 rounded-full w-fit">
-              <Check className="h-6 w-6 text-white" />
-            </div>
-            <H2 className="text-gray-900 mb-3">{item.title}</H2>
-            <Paragraph className="text-gray-600">{item.description}</Paragraph>
-          </div>
-        ))}
+      
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <H1 
+          className="text-[8rem] md:text-[12rem] lg:text-[16rem] xl:text-[20rem] font-extrabold tracking-tight 
+                     opacity-[0.03] leading-none select-none whitespace-nowrap"
+          style={{ 
+            textShadow: `0 0 100px rgba(255, 255, 255, 0.1),
+                         0 0 200px rgba(255, 255, 255, 0.05)`
+          }}
+        >
+          CLUVION
+        </H1>
       </div>
-    </Section>
+
+      {/* Foreground content */}
+      <div className="relative z-10 max-w-5xl">
+        
+      <TextEffect
+          preset="fade-in-blur"
+          speedSegment={0.3}
+          as="h1"
+          className="text-balance font-medium text-6xl md:text-7xl xl:text-[5.25rem]">
+          We're Cluvion. We blend
+          to make brands stand out online.
+        </TextEffect>
+        
+       <Button className="mt-12" variant="white" text="Get in touch" />  
+      </div>
+    </section>
   );
 }
